@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grudge Studio — Games</title>
+  <meta name="description" content="All games and tools from Grudge Studio by Racalvin The Pirate King." />
+  <meta property="og:title" content="Grudge Studio — Games" />
+  <meta property="og:description" content="Play Grudge Warlords, Gruda Armada, RPG Maker Studio, and more." />
+  <meta property="og:image" content="https://assets.grudge-studio.com/games/grudge-warlords.webp" />
+  <link rel="icon" href="https://assets.grudge-studio.com/favicon.png" />
+  <style>
+    /* ── WCS: Grudge Studio dark theme ──────────────────────────────────── */
+    :root {
+      --bg:        #0b0c0f;
+      --surface:   #13151a;
+      --border:    #1e2130;
+      --gold:      #c9a84c;
+      --gold-dim:  #8a6e2a;
+      --text:      #e8e0cc;
+      --muted:     #7a7a8a;
+      --tag-bg:    #1a1c26;
+      --radius:    10px;
+      --card-w:    340px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────────────── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+    }
+    header .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    header .logo span { color: var(--muted); font-weight: 400; }
+    header nav { margin-left: auto; display: flex; gap: 1.5rem; }
+    header nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.15s;
+    }
+    header nav a:hover { color: var(--gold); }
+
+    /* ── Hero ────────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 4rem 2rem 2.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, #1a1530 0%, var(--bg) 70%);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 0 40px rgba(201,168,76,0.3);
+    }
+    .hero p {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    /* ── Grid ────────────────────────────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--card-w), 1fr));
+      gap: 1.5rem;
+      padding: 2.5rem 2rem 4rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ────────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-dim);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: var(--tag-bg);
+      display: block;
+    }
+
+    /* CSS art fallback when no image */
+    .card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.72rem;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      border: none;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0c0f;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-disabled {
+      background: var(--tag-bg);
+      color: var(--muted);
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--gold-dim); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Grudge Studio <span>/ Games</span></div>
+    <nav>
+      <a href="https://grudgewarlords.com">Play Now</a>
+      <a href="https://grudge-studio.com">Home</a>
+      <a href="https://grudge-studio.com/rpg-maker-studio">RPG Studio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>All Games</h1>
+    <p>Built by Racalvin The Pirate King &amp; the Grudge Studio crew.</p>
+  </section>
+
+  <main class="grid">
+
+    <!-- Grudge Warlords -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/grudge-warlords.webp"
+        alt="Grudge Warlords"
+        width="800" height="450"
+        loading="eager"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#1a1530,#0d1a2e)">⚔️</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">MMO</span>
+          <span class="tag">Island</span>
+          <span class="tag">Live</span>
+        </div>
+        <div class="card-title">Grudge Warlords</div>
+        <div class="card-desc">Island-based MMO with faction warfare, crew mechanics, profession leveling, crafting, and Solana cNFTs. Choose your race and class, build your island, sail to glory.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://grudgewarlords.com" target="_blank">Play</a>
+          <a class="btn btn-secondary" href="https://client.grudge-studio.com" target="_blank">Studio</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Gruda Armada -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/gruda-armada.webp"
+        alt="Gruda Armada"
+        width="800" height="450"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#050d1a,#0a1525)">🚀</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">RTS</span>
+          <span class="tag">Space</span>
+          <span class="tag">Live</span>
+        </div>
+        <div class="card-title">Gruda Armada</div>
+        <div class="card-desc">Solar System Scrim RTS. Build fleets, capture planets, train commanders, and dominate the sector. Real-time strategy with 3D ships and star-map tactics.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://grudge-space-rts.vercel.app" target="_blank">Play</a>
+          <a class="btn btn-secondary" href="https://grudge-space-rts.vercel.app/ship-gallery" target="_blank">Ships</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- The ENGINE -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/the-engine.webp"
+        alt="The ENGINE"
+        width="800" height="450"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#0f1a0f,#1a2a0a)">⚙️</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">3D</span>
+          <span class="tag">BabylonJS</span>
+          <span class="tag">Live</span>
+        </div>
+        <div class="card-title">The ENGINE</div>
+        <div class="card-desc">Client and admin-separated Grudge Studio engine frontend. The core 3D game runtime powering all Grudge experiences — characters, combat, world, and more.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://github.com/MolochDaGod/The-ENGINE" target="_blank">View</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Dungeon Crawler Quest -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/dungeon-crawler-quest.webp"
+        alt="Dungeon Crawler Quest"
+        width="800" height="450"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#1a0a0a,#2a0f0a)">🗡️</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">MOBA</span>
+          <span class="tag">Voxel</span>
+          <span class="tag">Dungeon</span>
+        </div>
+        <div class="card-title">Dungeon Crawler Quest</div>
+        <div class="card-desc">Grudge Warlords Voxel MOBA &amp; Dungeon Crawler. Delve into procedural dungeons, battle bosses, and climb the ranks with your Grudge character.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://dungeon-crawler-quest.vercel.app" target="_blank">Play</a>
+          <a class="btn btn-secondary" href="https://dungeon-crawler-quest.vercel.app/editor" target="_blank">Editor</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- RPG Maker Studio -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/rpg-maker-studio.webp"
+        alt="RPG Maker Studio"
+        width="800" height="450"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#1a1000,#2a1a00)">🧙</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">RPG</span>
+          <span class="tag">Editor</span>
+          <span class="tag">Tool</span>
+        </div>
+        <div class="card-title">RPG Maker Studio</div>
+        <div class="card-desc">Modular RPG creation suite with Grudge character classes, 2D sprite engine, faction quests, and world builder. Create your own Grudge RPG adventure.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://grudge-studio.com/rpg-maker-studio" target="_blank">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Grudge Warlords RTS -->
+    <article class="card">
+      <img
+        class="card-img"
+        src="https://assets.grudge-studio.com/games/grudge-warlords-rts.webp"
+        alt="Grudge Warlords RTS"
+        width="800" height="450"
+        loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div class="card-img-placeholder" style="display:none;background:linear-gradient(135deg,#1a0a1a,#0d0a2a)">🏰</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">RTS</span>
+          <span class="tag">WC3-Style</span>
+          <span class="tag">Beta</span>
+        </div>
+        <div class="card-title">Grudge Warlords RTS</div>
+        <div class="card-desc">WC3-style RTS with visual node-graph game designer, tech tree builder, 80+ unit types, hero system, creep camps, and island maps. Build and command your army.</div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://github.com/MolochDaGod/grudge-warlords-rts" target="_blank">View</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    &copy; 2026 <a href="https://grudge-studio.com">Grudge Studio</a> · Built by Racalvin The Pirate King
+  </footer>
+
+</body>
+</html>
